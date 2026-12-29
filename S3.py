@@ -7,7 +7,7 @@ import seaborn as sns
 from matplotlib.ticker import MaxNLocator
 import plotly.graph_objects as go
 
-st.set_page_config(page_title="Scheme III", page_icon="roller_coaster", layout="wide")
+st.set_page_config(page_title="Scheme III", page_icon=":roller_coaster:", layout="wide")
 
 #Def for Age Group Columns
 def categorize_age_group(age):

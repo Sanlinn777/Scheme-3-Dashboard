@@ -736,7 +736,7 @@ else:
     #count_tsr_success = df_tsr.loc['Tx success']
     #count_tsr_not_success = df_tsr.loc['Tx not success']
 
-    df_tsr = df_tsr[df_o8["outcome"] != "Moved to second line"].copy()
+    df_tsr = df_o8[df_o8["outcome"] != "Moved to second line"].copy()
 
     tsr_status = df_tsr['outcome'].replace({'Cure':'Tx success','Treatment complete':'Tx success', 'Died':'Tx not success', 
                             'Failure':'Tx not success','Loss to follow up':'Tx not success','Not Evaluated':'Tx not success'})

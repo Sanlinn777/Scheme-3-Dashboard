@@ -93,80 +93,188 @@ def load_data():
     df['mEnd_Xpert']= df['mEnd_Xpert'].str.upper()
     df['outcome']= df['outcome'].str.upper()
    
-    df['regimen'].replace('I ','I', inplace = True)
-    df['regimen'].replace(' I','I', inplace = True)
+    #df['regimen'].replace('I ','I', inplace = True)
+    #df['regimen'].replace(' I','I', inplace = True)
     
-    df['Xpert'].fillna('Not test', inplace = True)
-    df['nationality'].replace('','N', inplace = True)
-    df['nationality'].replace('F','N', inplace = True)
-    df['nationality'].replace('M','N', inplace = True)
+    #df['Xpert'].fillna('Not test', inplace = True)
+    #df['nationality'].replace('','N', inplace = True)
+    #df['nationality'].replace('F','N', inplace = True)
+    #df['nationality'].replace('M','N', inplace = True)
     
-    df['smoking'].replace('N ','N', inplace = True)
-    df['smoking'].replace(' N','N', inplace = True)
+    #df['smoking'].replace('N ','N', inplace = True)
+    #df['smoking'].replace(' N','N', inplace = True)
    
-    df['sputum'].replace('P ','P', inplace = True)
-    df['sputum'].replace('N ','N', inplace = True)
-    df['sputum'].replace('','U', inplace = True)
+    #df['sputum'].replace('P ','P', inplace = True)
+    #df['sputum'].replace('N ','N', inplace = True)
+    #df['sputum'].replace('','U', inplace = True)
     
-    df['Xray'].replace('P','A', inplace = True)
-    df['Xray'].replace('T','ND', inplace = True)
-    df['Xray'].replace('p','A', inplace = True)
-    df['Xray'].replace('U','ND', inplace = True)
-    df['Xray'].replace('miliary TB','A', inplace = True)
-    df['Xray'].replace('Primary Complex','A', inplace = True)
-    df['Xray'].replace('Miliary TB','A', inplace = True)
-    df['Xray'].replace("Koch's Lung",'A', inplace = True)
-    df['Xray'].replace('Hydropneumothorax','O', inplace = True)
-    df['Xray'].replace('','ND', inplace = True)
-    df['sex'].replace('F','Female', inplace = True)
-    df['sex'].replace('M','Male', inplace = True)
-    df['regimen'].replace('I','Initial Regimen', inplace = True)
-    df['regimen'].replace('R','Retreatment Regimen', inplace = True)
-    df['regimen'].replace('C','Childhood Regimen', inplace = True)
-    df['regimen'].replace('M','Modified Regimen', inplace = True)
-    df['smoking'].replace('N','Never', inplace = True)
-    df['smoking'].replace('P','Past', inplace = True)
-    df['smoking'].replace('C','Current', inplace = True)
+    #df['Xray'].replace('P','A', inplace = True)
+    #df['Xray'].replace('T','ND', inplace = True)
+    #df['Xray'].replace('p','A', inplace = True)
+    #df['Xray'].replace('U','ND', inplace = True)
+    #df['Xray'].replace('miliary TB','A', inplace = True)
+    #df['Xray'].replace('Primary Complex','A', inplace = True)
+    #df['Xray'].replace('Miliary TB','A', inplace = True)
+    #df['Xray'].replace("Koch's Lung",'A', inplace = True)
+    #df['Xray'].replace('Hydropneumothorax','O', inplace = True)
+    #df['Xray'].replace('','ND', inplace = True)
+    #df['sex'].replace('F','Female', inplace = True)
+    #df['sex'].replace('M','Male', inplace = True)
+    #df['regimen'].replace('I','Initial Regimen', inplace = True)
+    #df['regimen'].replace('R','Retreatment Regimen', inplace = True)
+    #df['regimen'].replace('C','Childhood Regimen', inplace = True)
+    #df['regimen'].replace('M','Modified Regimen', inplace = True)
+    #df['smoking'].replace('N','Never', inplace = True)
+    #df['smoking'].replace('P','Past', inplace = True)
+    #df['smoking'].replace('C','Current', inplace = True)
    
-    df['outcome'].replace('N','Not Evaluated', inplace = True)
-    df['outcome'].replace('C','Cure', inplace = True)
-    df['outcome'].replace('T','Treatment complete', inplace = True)
-    df['outcome'].replace('F','Failure', inplace = True)
-    df['outcome'].replace('D','Died', inplace = True)
-    df['outcome'].replace('LFU','Loss to follow up', inplace = True)
-    df['outcome'].replace('SLD','Moved to second line', inplace = True)
-    df['pt_type'].replace('N','New', inplace = True)
-    df['pt_type'].replace('R','Relapse', inplace = True)
-    df['pt_type'].replace('F','Tx after failure', inplace = True)
-    df['pt_type'].replace('L','Tx after loss to follow up', inplace = True)
-    df['pt_type'].replace('O','Other previously treated', inplace = True)
-    df['pt_type'].replace('U','Unknown', inplace = True)
-    df['tb_site'].replace('P','Pulmonary', inplace = True)
-    df['tb_site'].replace('EP','Extrapulmonary', inplace = True)
-    df['tb_site'].replace('EP-TBM','TB menigitis', inplace = True)
+    #df['outcome'].replace('N','Not Evaluated', inplace = True)
+    #df['outcome'].replace('C','Cure', inplace = True)
+    #df['outcome'].replace('T','Treatment complete', inplace = True)
+    #df['outcome'].replace('F','Failure', inplace = True)
+    #df['outcome'].replace('D','Died', inplace = True)
+    #df['outcome'].replace('LFU','Loss to follow up', inplace = True)
+    #df['outcome'].replace('SLD','Moved to second line', inplace = True)
+    #df['pt_type'].replace('N','New', inplace = True)
+    #df['pt_type'].replace('R','Relapse', inplace = True)
+    #df['pt_type'].replace('F','Tx after failure', inplace = True)
+    #df['pt_type'].replace('L','Tx after loss to follow up', inplace = True)
+    #df['pt_type'].replace('O','Other previously treated', inplace = True)
+    #df['pt_type'].replace('U','Unknown', inplace = True)
+    #df['tb_site'].replace('P','Pulmonary', inplace = True)
+    #df['tb_site'].replace('EP','Extrapulmonary', inplace = True)
+    #df['tb_site'].replace('EP-TBM','TB menigitis', inplace = True)
    
-    df['dm'].replace('Y','Yes', inplace = True)
-    df['dm'].replace('N','No', inplace = True)
-    df['dm'].replace('U','Unknown', inplace = True)
-    df['HIV'].replace('P','Pos', inplace = True)
-    df['HIV'].replace('N','Neg', inplace = True)
-    df['HIV'].replace('U','Unk', inplace = True)
-    df['sputum'].replace('P','Pos', inplace = True)
-    df['sputum'].replace('N','Neg', inplace = True)
-    df['sputum'].replace('U','Unk', inplace = True)
-    df['bac'].replace(True,'Bact confirm', inplace = True)
-    df['bac'].replace(False,'Clinical', inplace = True)
-    df['tb_type'] = df['tb_site']+" "+df['bac']
-    df['SR'].replace('NayPyitaw','Naypyitaw', inplace = True)
-    df['SR'].replace('NaypyiTaw','Naypyitaw', inplace = True)
+    #df['dm'].replace('Y','Yes', inplace = True)
+    #df['dm'].replace('N','No', inplace = True)
+    #df['dm'].replace('U','Unknown', inplace = True)
+    #df['HIV'].replace('P','Pos', inplace = True)
+    #df['HIV'].replace('N','Neg', inplace = True)
+    #df['HIV'].replace('U','Unk', inplace = True)
+    #df['sputum'].replace('P','Pos', inplace = True)
+    #df['sputum'].replace('N','Neg', inplace = True)
+    #df['sputum'].replace('U','Unk', inplace = True)
+    #df['bac'].replace(True,'Bact confirm', inplace = True)
+    #df['bac'].replace(False,'Clinical', inplace = True)
+    #df['tb_type'] = df['tb_site']+" "+df['bac']
+    #df['SR'].replace('NayPyitaw','Naypyitaw', inplace = True)
+    #df['SR'].replace('NaypyiTaw','Naypyitaw', inplace = True)
+
+    # 1. Strip whitespace first so 'I ', ' I', 'N ', ' N', 'P ' are handled cleanly
+    text_cols = [
+        "regimen",
+        "nationality",
+        "smoking",
+        "sputum",
+        "Xray",
+        "sex",
+        "outcome",
+        "pt_type",
+        "tb_site",
+        "dm",
+        "HIV",
+        "SR",
+    ]
+
+    for col in text_cols:
+        if col in df.columns:
+            df[col] = df[col].astype("string").str.strip()
+
+    # 2. Fill missing / empty values where intended
+    if "Xpert" in df.columns:
+        df["Xpert"] = df["Xpert"].fillna("Not test")
+
+    for col, empty_val in [
+        ("nationality", "N"),
+        ("sputum", "U"),
+        ("Xray", "ND"),
+    ]:
+        if col in df.columns:
+            df[col] = df[col].replace({"": empty_val}).fillna(empty_val if col == "Xray" else pd.NA)
+
+    # 3. Map codes cleanly (without chained inplace=True)
+    mappings = {
+        "nationality": {"F": "N", "M": "N"},
+        "Xray": {
+            "P": "A",
+            "p": "A",
+            "T": "ND",
+            "U": "ND",
+            "miliary TB": "A",
+            "Miliary TB": "A",
+            "Primary Complex": "A",
+            "Koch's Lung": "A",
+            "Hydropneumothorax": "O",
+        },
+        "sex": {"F": "Female", "M": "Male"},
+        "regimen": {
+            "I": "Initial Regimen",
+            "R": "Retreatment Regimen",
+            "C": "Childhood Regimen",
+            "M": "Modified Regimen",
+        },
+        "smoking": {
+            "N": "Never",
+            "P": "Past",
+            "C": "Current",
+        },
+        "outcome": {
+            "N": "Not Evaluated",
+            "C": "Cure",
+            "T": "Treatment complete",
+            "F": "Failure",
+            "D": "Died",
+            "LFU": "Loss to follow up",
+            "SLD": "Moved to second line",
+        },
+        "pt_type": {
+            "N": "New",
+            "R": "Relapse",
+            "F": "Tx after failure",
+            "L": "Tx after loss to follow up",
+            "O": "Other previously treated",
+            "U": "Unknown",
+        },
+        "tb_site": {
+            "P": "Pulmonary",
+            "EP": "Extrapulmonary",
+            "EP-TBM": "TB meningitis",
+        },
+        "dm": {"Y": "Yes", "N": "No", "U": "Unknown"},
+        "HIV": {"P": "Pos", "N": "Neg", "U": "Unk"},
+        "sputum": {"P": "Pos", "N": "Neg", "U": "Unk"},
+        "SR": {
+            "NayPyitaw": "Naypyitaw",
+            "NaypyiTaw": "Naypyitaw",
+        },
+    }
+
+    for col, mapping in mappings.items():
+        if col in df.columns:
+            df[col] = df[col].replace(mapping)
+
+    if "bac" in df.columns:
+        bac_series = df["bac"].replace({True: "Bact confirm", False: "Clinical"})
+        df["bac"] = bac_series
+
+    # 4. Build tb_type safely (avoiding NaN propagation if either side is missing)
+    if {"tb_site", "bac"}.issubset(df.columns):
+        df["tb_type"] = (
+            df["tb_site"].fillna("").astype(str).str.strip()
+            + " "
+            + df["bac"].fillna("").astype(str).str.strip()
+        ).str.strip()
         
     df['age_group'] = df['age'].apply(categorize_age_group)
     df['age_group_detail'] = df['age'].apply(categorize_age_group_detail)
 
     #O8 Dataframe
     df_o8 = df.copy()
+    year_num = pd.to_numeric(df_o8["year"], errors="coerce")
     df_o8['Reported_yr'] = df_o8['year'] + 1
     return df, df_o8
+
+    
 
 df, df_o8 = load_data()
 
@@ -405,9 +513,16 @@ else:
     else:
         df_hiv_known.loc['Unk']= 0
 
-    count_hiv_known= df_hiv_known.loc['Known']
-    count_hiv_unknown= df_hiv_known.loc['Unk']
-    percent_hiv_known= count_hiv_known['year']/(count_hiv_known['year'] + count_hiv_unknown['year'])*100
+    #count_hiv_known= df_hiv_known.loc['Known']
+    #count_hiv_unknown= df_hiv_known.loc['Unk']
+    #percent_hiv_known= count_hiv_known['year']/(count_hiv_known['year'] + count_hiv_unknown['year'])*100
+
+    status = df['HIV'].astype("string").str.strip().str.casefold()
+    count_hiv_known = status.isin(["known"]).sum()
+    count_hiv_unknown = status.eq("unk").sum()
+
+    total_hiv = count_hiv_known + count_hiv_unknown
+    percent_hiv_known = count_hiv_known / total_hiv * 100
 
 
     #HIV status known chart
@@ -474,18 +589,25 @@ else:
     df_gxp_test['Xpert'].replace({'I':'Tested','N':'Tested','RR':'Tested', 'T':'Tested', 'TI':'Tested', 'TT':'Tested'}, inplace=True)
     df_gxp_test= df_gxp_test.groupby(['Xpert'],as_index=True).agg({'year': 'sum'})
 
-    if 'Tested' in df_gxp_test.index and 'Not test' in df_gxp_test.index:
-        pass
-    elif 'Not test' in df_gxp_test.index:
-        df_gxp_test.loc['Tested']= 0
-    else:
-        df_gxp_test.loc['Not test']= 0
+    #if 'Tested' in df_gxp_test.index and 'Not test' in df_gxp_test.index:
+        #pass
+    #elif 'Not test' in df_gxp_test.index:
+       # df_gxp_test.loc['Tested']= 0
+    #else:
+       # df_gxp_test.loc['Not test']= 0
 
 
-    count_gxp_test= df_gxp_test.loc['Tested']
-    count_gxp_nottest= df_gxp_test.loc['Not test']
-    percent_gxp_test= count_gxp_test['year']/(count_gxp_test['year'] + 
+    #count_gxp_test= df_gxp_test.loc['Tested']
+    #count_gxp_nottest= df_gxp_test.loc['Not test']
+    #percent_gxp_test= count_gxp_test['year']/(count_gxp_test['year'] + 
                                               count_gxp_nottest['year'])*100
+
+    gxp_status = df['Xpert'].astype("string").str.strip().str.casefold()
+    count_gxp_test = gxp_status.isin(['Tested']).sum()
+    count_gxp_nottest = gxp_status.eq('Not test').sum()
+
+    total_gxp = count_gxp_test + count_gxp_nottest
+    percent_gxp_test = count_gxp_test / total_gxp * 100
 
 
     #GXP charts
@@ -532,6 +654,8 @@ else:
     count_dm_tested= df_dm_testing.loc['Tested']
     count_dm_unk= df_dm_testing.loc['Unknown']
     percent_dm_tested = (count_dm_tested['year']/(count_dm_tested['year']+count_dm_unk['year']))*100
+
+    
 
     #DM charts
     

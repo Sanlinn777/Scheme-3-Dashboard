@@ -671,9 +671,19 @@ else:
 
     
 
-    count_dm_tested= df_dm_testing.loc['Tested']
-    count_dm_unk= df_dm_testing.loc['Unknown']
-    percent_dm_tested = (count_dm_tested['year']/(count_dm_tested['year']+count_dm_unk['year']))*100
+    #count_dm_tested= df_dm_testing.loc['Tested']
+    #count_dm_unk= df_dm_testing.loc['Unknown']
+    #percent_dm_tested = (count_dm_tested['year']/(count_dm_tested['year']+count_dm_unk['year']))*100
+
+    
+    dm_status = df_dm_eligible['dm'].replace({'No':'Tested','Yes':'Tested'})
+   
+    dm_counts = df_dm_eligible.assign(dm_status=dm_status).groupby('dm_status')["year"].count()
+    
+    count_dm_tested = dm_counts.get('Tested', 0)
+    count_dm_unk = dm_counts.get('Unknown', 0)
+    total_dm =  count_dm_tested + count_dm_unk
+    percent_dm_tested = count_dm_tested / total_dm * 100 if total_gxp else 0
 
     
 
@@ -723,13 +733,23 @@ else:
     else:
         df_tsr.loc['Tx success']= 0
 
-    count_tsr_success = df_tsr.loc['Tx success']
-    count_tsr_not_success = df_tsr.loc['Tx not success']
+    #count_tsr_success = df_tsr.loc['Tx success']
+    #count_tsr_not_success = df_tsr.loc['Tx not success']
 
+    df_tsr = df_tsr[df_tsr["outcome"] != "Moved to second line"].copy()
+
+    tsr_status = df_tsr['outcome'].replace({'Cure':'Tx success','Treatment complete':'Tx success', 'Died':'Tx not success', 
+                            'Failure':'Tx not success','Loss to follow up':'Tx not success','Not Evaluated':'Tx not success'})
+   
+    tsr_counts = df_tsr.assign(tsr_status=tsr_status).groupby('tsr_status')["year"].count()
     
-    count_tsr_denominator = count_tsr_not_success['year'] + count_tsr_success['year']
+    count_tsr_success = tsr_counts.get('Tx success', 0)
+    count_tsr_not_success = tsr_counts.get('Tx not success', 0)
+    
+    
+    count_tsr_denominator = count_tsr_not_success + count_tsr_success
 
-    percent_tsr = (count_tsr_success['year']/count_tsr_denominator)*100
+    percent_tsr = (count_tsr_success/count_tsr_denominator)*100 if count_tsr_denominator else 0
 
     #TSR chart
     fig_tsr_percent = go.Figure(go.Indicator(
@@ -775,13 +795,31 @@ else:
     else:
         df_bact_tsr.loc['Tx success']= 0
 
-    count_bact_tsr_success = df_bact_tsr.loc['Tx success']
-    count_bact_tsr_not_success= df_bact_tsr.loc['Tx not success']
+    #count_bact_tsr_success = df_bact_tsr.loc['Tx success']
+    #count_bact_tsr_not_success= df_bact_tsr.loc['Tx not success']
     
     
-    count_bact_tsr_denominator = count_bact_tsr_not_success['year'] + count_bact_tsr_success['year']
+    #count_bact_tsr_denominator = count_bact_tsr_not_success['year'] + count_bact_tsr_success['year']
 
-    percent_bact_tsr = (count_bact_tsr_success['year']/count_bact_tsr_denominator)*100
+    #percent_bact_tsr = (count_bact_tsr_success['year']/count_bact_tsr_denominator)*100
+
+
+    df_bact_o8= df_o8.query("bac == 'Bact confirm'")
+    df_bact_tsr= df_bact_o8
+    df_bact_tsr = df_bact_tsr[df_bact_tsr["outcome"] != "Moved to second line"].copy()
+
+    bact_tsr_status = df_bact_tsr['outcome'].replace({'Cure':'Tx success','Treatment complete':'Tx success', 'Died':'Tx not success', 
+                            'Failure':'Tx not success','Loss to follow up':'Tx not success','Not Evaluated':'Tx not success'})
+   
+    bact_tsr_counts = df_bact_tsr.assign(bact_tsr_status=bact_tsr_status).groupby('bact_tsr_status')["year"].count()
+    
+    count_bact_tsr_success = bact_tsr_counts.get('Tx success', 0)
+    count_bact_tsr_not_success = bact_tsr_counts.get('Tx not success', 0)
+    
+    
+    count_bact_tsr_denominator = count_bact_tsr_not_success + count_bact_tsr_success
+
+    percent_bact_tsr = (count_bact_tsr_success/count_bact_tsr_denominator)*100 if count_bact_tsr_denominator else 0
     
     
     #Bact confirm TSR chart

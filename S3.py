@@ -805,8 +805,8 @@ else:
 
 
     df_bact_o8= df_o8.query("bac == 'Bact confirm'")
-    df_bact_tsr= df_bact_o8
-    df_bact_tsr = df_bact_tsr[df_bact_tsr["outcome"] != "Moved to second line"].copy()
+    #df_bact_tsr= df_bact_o8
+    df_bact_tsr = df_bact_o8[df_bact_o8["outcome"] != "Moved to second line"].copy()
 
     bact_tsr_status = df_bact_tsr['outcome'].replace({'Cure':'Tx success','Treatment complete':'Tx success', 'Died':'Tx not success', 
                             'Failure':'Tx not success','Loss to follow up':'Tx not success','Not Evaluated':'Tx not success'})

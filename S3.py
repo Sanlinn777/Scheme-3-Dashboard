@@ -591,7 +591,7 @@ else:
     #GXP dfs
     
     df_pul_above8 = df.query("under_8_yrs=='Above 8' and tb_site=='Pulmonary'")
-    #df_gxp= df_pul_above8.groupby(['Xpert'], as_index = False).agg({'year':'count'})
+    df_gxp= df_pul_above8.groupby(['Xpert'], as_index = False).agg({'year':'count'})
 
     df_gxp_test= df_pul_above8.groupby(['Xpert'], as_index = False).agg({'year':'count'})
     df_gxp_test['Xpert'].replace({'I':'Tested','N':'Tested','RR':'Tested', 'T':'Tested', 'TI':'Tested', 'TT':'Tested'}, inplace=True)
@@ -617,7 +617,7 @@ else:
     #percent_gxp_test = count_gxp_test / total_gxp * 100
     
 
-    gxp_status = df_gxp_test
+    gxp_status = df_gxp_test['Xpert'].replace({'I':'Tested','N':'Tested','RR':'Tested', 'T':'Tested', 'TI':'Tested', 'TT':'Tested'})
    
     gxp_counts = df_gxp_test.assign(gxp_status=gxp_status).groupby('gxp_status')["year"].count()
     

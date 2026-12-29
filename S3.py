@@ -503,26 +503,34 @@ else:
     
     #HIV status known df
     df_hiv_known= df.groupby(['HIV'],as_index=False).agg({'year':'count'})
-    df_hiv_known['HIV'].replace({'Neg':'Known','Pos':'Known'}, inplace=True)
+    #df_hiv_known['HIV'].replace({'Neg':'Known','Pos':'Known'}, inplace=True)
     df_hiv_known= df_hiv_known.groupby(['HIV'],as_index=True).agg({'year': 'sum'})
 
-    if 'Known' in df_hiv_known.index and 'Unk' in df_hiv_known.index:
-        pass
-    elif 'Unk' in df_hiv_known.index:
-        df_hiv_known.loc['Known']= 0
-    else:
-        df_hiv_known.loc['Unk']= 0
+    #if 'Known' in df_hiv_known.index and 'Unk' in df_hiv_known.index:
+       # pass
+    #elif 'Unk' in df_hiv_known.index:
+       # df_hiv_known.loc['Known']= 0
+   # else:
+       # df_hiv_known.loc['Unk']= 0
 
     #count_hiv_known= df_hiv_known.loc['Known']
     #count_hiv_unknown= df_hiv_known.loc['Unk']
     #percent_hiv_known= count_hiv_known['year']/(count_hiv_known['year'] + count_hiv_unknown['year'])*100
 
-    status = df['HIV'].astype("string").str.strip().str.casefold()
-    count_hiv_known = status.isin(["known"]).sum()
-    count_hiv_unknown = status.eq("unk").sum()
+    #status = df['HIV'].astype("string").str.strip().str.casefold()
+    #count_hiv_known = status.isin(["known"]).sum()
+    #count_hiv_unknown = status.eq("unk").sum()
 
+    #total_hiv = count_hiv_known + count_hiv_unknown
+    #percent_hiv_known = count_hiv_known / total_hiv * 100 if total_hiv else 0
+
+    status =  df_hiv_known['HIV'].replace({'Neg':'Known','Pos':'Known'})
+    counts = df_hiv_known.assign(status=status).groupby('status')["year"].count()
+    
+    count_hiv_known = counts.get('Tested', 0)
+    count_hiv_unknown = counts.get('Not test', 0)
     total_hiv = count_hiv_known + count_hiv_unknown
-    percent_hiv_known = count_hiv_known / total_hiv * 100
+    percent_hiv_known = count_hiv_known / total_hiv * 100 if total_hiv else 0
 
 
     #HIV status known chart
@@ -583,10 +591,10 @@ else:
     #GXP dfs
     
     df_pul_above8 = df.query("under_8_yrs=='Above 8' and tb_site=='Pulmonary'")
-    df_gxp= df_pul_above8.groupby(['Xpert'], as_index = False).agg({'year':'count'})
+    #df_gxp= df_pul_above8.groupby(['Xpert'], as_index = False).agg({'year':'count'})
 
     df_gxp_test= df_pul_above8.groupby(['Xpert'], as_index = False).agg({'year':'count'})
-    df_gxp_test['Xpert'].replace({'I':'Tested','N':'Tested','RR':'Tested', 'T':'Tested', 'TI':'Tested', 'TT':'Tested'}, inplace=True)
+    #df_gxp_test['Xpert'].replace({'I':'Tested','N':'Tested','RR':'Tested', 'T':'Tested', 'TI':'Tested', 'TT':'Tested'}, inplace=True)
     df_gxp_test= df_gxp_test.groupby(['Xpert'],as_index=True).agg({'year': 'sum'})
 
     #if 'Tested' in df_gxp_test.index and 'Not test' in df_gxp_test.index:
@@ -601,10 +609,19 @@ else:
     #count_gxp_nottest= df_gxp_test.loc['Not test']
     #percent_gxp_test= count_gxp_test['year']/(count_gxp_test['year'] + count_gxp_nottest['year'])*100
 
-    gxp_status = df['Xpert'].astype("string").str.strip().str.casefold()
-    count_gxp_test = gxp_status.isin(['Tested']).sum()
-    count_gxp_nottest = gxp_status.eq('Not test').sum()
+    #gxp_status = df['Xpert'].astype("string").str.strip().str.casefold()
+    #count_gxp_test = gxp_status.isin(['Tested']).sum()
+    #count_gxp_nottest = gxp_status.eq('Not test').sum()
 
+    #total_gxp = count_gxp_test + count_gxp_nottest
+    #percent_gxp_test = count_gxp_test / total_gxp * 100
+    
+
+    gxp_status = df_gxp_test['Xpert'].replace({'I':'Tested','N':'Tested','RR':'Tested', 'T':'Tested', 'TI':'Tested', 'TT':'Tested'})
+    gxp_counts = df_gxp_test.assign(gxp_status=gxp_status).groupby('gxp_status')["year"].count()
+    
+    count_gxp_test = gxp_counts.get('Tested', 0)
+    count_gxp_nottest = gxp_counts.get('Not test', 0)
     total_gxp = count_gxp_test + count_gxp_nottest
     percent_gxp_test = count_gxp_test / total_gxp * 100
 

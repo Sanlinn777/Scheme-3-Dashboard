@@ -594,15 +594,15 @@ else:
     #df_gxp= df_pul_above8.groupby(['Xpert'], as_index = False).agg({'year':'count'})
 
     df_gxp_test= df_pul_above8.groupby(['Xpert'], as_index = False).agg({'year':'count'})
-    #df_gxp_test['Xpert'].replace({'I':'Tested','N':'Tested','RR':'Tested', 'T':'Tested', 'TI':'Tested', 'TT':'Tested'}, inplace=True)
+    df_gxp_test['Xpert'].replace({'I':'Tested','N':'Tested','RR':'Tested', 'T':'Tested', 'TI':'Tested', 'TT':'Tested'}, inplace=True)
     df_gxp_test= df_gxp_test.groupby(['Xpert'],as_index=True).agg({'year': 'sum'})
 
-    #if 'Tested' in df_gxp_test.index and 'Not test' in df_gxp_test.index:
-        #pass
-    #elif 'Not test' in df_gxp_test.index:
-       # df_gxp_test.loc['Tested']= 0
-    #else:
-       # df_gxp_test.loc['Not test']= 0
+    if 'Tested' in df_gxp_test.index and 'Not test' in df_gxp_test.index:
+        pass
+    elif 'Not test' in df_gxp_test.index:
+       df_gxp_test.loc['Tested']= 0
+    else:
+       df_gxp_test.loc['Not test']= 0
 
 
     #count_gxp_test= df_gxp_test.loc['Tested']
@@ -617,13 +617,8 @@ else:
     #percent_gxp_test = count_gxp_test / total_gxp * 100
     
 
-    gxp_status = df_gxp_test['Xpert'].replace({'I':'Tested','N':'Tested','RR':'Tested', 'T':'Tested', 'TI':'Tested', 'TT':'Tested'})
-    if 'Tested' in gxp_status.index and 'Not test' in gxp_status.index:
-        pass
-    elif 'Not test' in gxp_status.index:
-       gxp_status.loc['Tested']= 0
-    else:
-       gxp_status.loc['Not test']= 0
+    gxp_status = df_gxp_test['Xpert']
+   
     gxp_counts = df_gxp_test.assign(gxp_status=gxp_status).groupby('gxp_status')["year"].count()
     
     count_gxp_test = gxp_counts.get('Tested', 0)

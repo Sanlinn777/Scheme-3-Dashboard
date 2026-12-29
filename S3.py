@@ -617,7 +617,7 @@ else:
     #percent_gxp_test = count_gxp_test / total_gxp * 100
     
 
-    gxp_status = df_gxp_test['Xpert'].replace({'I':'Tested','N':'Tested','RR':'Tested', 'T':'Tested', 'TI':'Tested', 'TT':'Tested'})
+    gxp_status = df_gxp_test['Xpert'].replace({'Tested':'Tested','Not test':'Not test'})
    
     gxp_counts = df_gxp_test.assign(gxp_status=gxp_status).groupby('gxp_status')["year"].count()
     

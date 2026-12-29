@@ -527,8 +527,8 @@ else:
     status =  df_hiv_known['HIV'].replace({'Neg':'Known','Pos':'Known'})
     counts = df_hiv_known.assign(status=status).groupby('status')["year"].count()
     
-    count_hiv_known = counts.get('Tested', 0)
-    count_hiv_unknown = counts.get('Not test', 0)
+    count_hiv_known = counts.get('Known', 0)
+    count_hiv_unknown = counts.get('Unk', 0)
     total_hiv = count_hiv_known + count_hiv_unknown
     percent_hiv_known = count_hiv_known / total_hiv * 100 if total_hiv else 0
 

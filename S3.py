@@ -599,8 +599,7 @@ else:
 
     #count_gxp_test= df_gxp_test.loc['Tested']
     #count_gxp_nottest= df_gxp_test.loc['Not test']
-    #percent_gxp_test= count_gxp_test['year']/(count_gxp_test['year'] + 
-                                              count_gxp_nottest['year'])*100
+    #percent_gxp_test= count_gxp_test['year']/(count_gxp_test['year'] + count_gxp_nottest['year'])*100
 
     gxp_status = df['Xpert'].astype("string").str.strip().str.casefold()
     count_gxp_test = gxp_status.isin(['Tested']).sum()

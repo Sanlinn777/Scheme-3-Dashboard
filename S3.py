@@ -44,7 +44,7 @@ def categorize_age_group_detail(age):
 @st.cache_data # Cache the data to improve performance
 def load_data():
    # Load the data
-    df = pd.read_excel("TB03 START FROM 2018.xlsx","TB Registrar 03 Entry Form")
+    df = pd.read_excel("TB03 START FROM 2018.xlsx","TB Registrar 03 Entry Form", engine='openpyxl')
     # Drop rows
     df.dropna(subset=['Year'], inplace=True)
     # Convert Year to Int

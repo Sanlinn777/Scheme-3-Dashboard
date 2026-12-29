@@ -618,7 +618,7 @@ else:
     
 
     gxp_status = df_gxp_test['Xpert'].replace({'I':'Tested','N':'Tested','RR':'Tested', 'T':'Tested', 'TI':'Tested', 'TT':'Tested'})
-     if 'Tested' in gxp_status.index and 'Not test' in gxp_status.index:
+    if 'Tested' in gxp_status.index and 'Not test' in gxp_status.index:
         pass
     elif 'Not test' in gxp_status.index:
        gxp_status.loc['Tested']= 0

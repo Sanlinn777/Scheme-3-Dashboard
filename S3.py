@@ -618,12 +618,20 @@ else:
     
 
     gxp_status = df_gxp_test['Xpert'].replace({'I':'Tested','N':'Tested','RR':'Tested', 'T':'Tested', 'TI':'Tested', 'TT':'Tested'})
+     if 'Tested' in gxp_status.index and 'Not test' in gxp_status.index:
+        pass
+    elif 'Not test' in gxp_status.index:
+       gxp_status.loc['Tested']= 0
+    else:
+       gxp_status.loc['Not test']= 0
     gxp_counts = df_gxp_test.assign(gxp_status=gxp_status).groupby('gxp_status')["year"].count()
     
     count_gxp_test = gxp_counts.get('Tested', 0)
     count_gxp_nottest = gxp_counts.get('Not test', 0)
     total_gxp = count_gxp_test + count_gxp_nottest
-    percent_gxp_test = count_gxp_test / total_gxp * 100
+    percent_gxp_test = count_gxp_test / total_gxp * 100 if total_gxp else 0
+
+     
 
 
     #GXP charts

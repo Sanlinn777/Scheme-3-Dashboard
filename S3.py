@@ -615,11 +615,12 @@ else:
 
     #total_gxp = count_gxp_test + count_gxp_nottest
     #percent_gxp_test = count_gxp_test / total_gxp * 100
-    
 
-    gxp_status = df_gxp_test['Xpert'].replace({'Tested':'Tested','Not test':'Not test'})
+     
+
+    gxp_status = df_pul_above8['Xpert'].replace({'I':'Tested','N':'Tested','RR':'Tested', 'T':'Tested', 'TI':'Tested', 'TT':'Tested'})
    
-    gxp_counts = df_gxp_test.assign(gxp_status=gxp_status).groupby('gxp_status')["year"].count()
+    gxp_counts = df_pul_above8.assign(gxp_status=gxp_status).groupby('gxp_status')["year"].count()
     
     count_gxp_test = gxp_counts.get('Tested', 0)
     count_gxp_nottest = gxp_counts.get('Not test', 0)

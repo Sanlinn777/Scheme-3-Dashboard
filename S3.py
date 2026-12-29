@@ -617,7 +617,7 @@ else:
     #percent_gxp_test = count_gxp_test / total_gxp * 100
     
 
-    gxp_status = df_gxp_test['Xpert']
+    gxp_status = df_gxp_test
    
     gxp_counts = df_gxp_test.assign(gxp_status=gxp_status).groupby('gxp_status')["year"].count()
     
